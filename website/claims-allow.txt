@@ -1,0 +1,13 @@
+# Structural tokens, not measurements: fragments of peer router addresses, the venue and cohort years, DOI parts the CC BY 4.0 license version, and 1.5, the paper's Table 5 column label (1.5 hours after withdrawal, quoted in C9 text).
+176.119
+2001
+678
+1031
+504
+1280
+2025
+10.1145
+3730567.3764469
+2024
+4.0
+1.5

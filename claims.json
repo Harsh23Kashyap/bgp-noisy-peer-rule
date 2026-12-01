@@ -1,0 +1,323 @@
+{
+ "package": "study-019",
+ "written": "2026-12-01",
+ "labels_used": [
+  "actual local execution",
+  "clean rerun",
+  "locally frozen",
+  "proposed",
+  "separately implemented local validation",
+  "unrun"
+ ],
+ "methods_and_limits_only": [
+  "C9",
+  "C14"
+ ],
+ "affected_by_rerun_non_match": [],
+ "claims": [
+  {
+   "id": "C1",
+   "text": "The paper's zombie rate excludes three rrc25 peer routers chosen by inspection. Does a rule written down before the run pick the same three?",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Question",
+    "results/freeze.json"
+   ],
+   "display_values": [],
+   "placement": [
+    "site: first screen"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C2",
+   "text": "The sealed rule flags a peer when at least 4.5% of the beacon announcements it received are still announced 90 minutes after withdrawal and it holds at least 3 such announcements.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Hypothesis",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "4.5%",
+    "90",
+    "3"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C3",
+   "text": "On rrc25 from 2024-06-07 to 2024-06-09, 288 of 288 beacon announcements were seen and 55 peers received at least one.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/announcements",
+    "results/extension/summary.json#/announcements_seen",
+    "results/extension/summary.json#/peers",
+    "results/extension-run.json#/files_downloaded"
+   ],
+   "display_values": [
+    "288",
+    "55"
+   ],
+   "placement": [
+    "site: first screen"
+   ],
+   "rerun": "matched, analysis only"
+  },
+  {
+   "id": "C4",
+   "text": "The rule flagged exactly 3 of 55 peers, 176.119.234.201, 2001:678:3f4:5::1 and 2a0c:9a40:1031::504, which are the paper's three routers (Jaccard index 1.0).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/rule_flagged",
+    "results/extension-run.json#/primary/jaccard"
+   ],
+   "display_values": [
+    "3",
+    "55",
+    "1.0"
+   ],
+   "placement": [
+    "site: first screen",
+    "email"
+   ],
+   "rerun": "matched, analysis only"
+  },
+  {
+   "id": "C5",
+   "text": "Rule-excluded and list-excluded outbreak counts are equal at all 10 thresholds from 90 to 180 minutes: 3 of 288 each, a difference of 0 against a margin of 1.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/rule_excluded",
+    "results/extension/summary.json#/paper_noisy_excluded",
+    "PROTOCOL.md#Analysis plan"
+   ],
+   "display_values": [
+    "10",
+    "90",
+    "180",
+    "3",
+    "288",
+    "0",
+    "1"
+   ],
+   "placement": [
+    "site: first screen"
+   ],
+   "rerun": "matched, analysis only"
+  },
+  {
+   "id": "C6",
+   "text": "With no exclusion, 32 of 288 announcements (11.1%) are outbreaks at 90 minutes and 26 of 288 (9.0%) at 180 minutes, against 3 of 288 (1.0%) with either exclusion.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/all_peers/90",
+    "results/extension/summary.json#/all_peers/180",
+    "results/extension/summary.json#/paper_noisy_excluded/90"
+   ],
+   "display_values": [
+    "32",
+    "288",
+    "11.1%",
+    "90",
+    "26",
+    "9.0%",
+    "180",
+    "3",
+    "1.0%"
+   ],
+   "placement": [
+    "site: results"
+   ],
+   "rerun": "matched, analysis only"
+  },
+  {
+   "id": "C7",
+   "text": "29 of 288 announcements are outbreaks with all peers and not with the list excluded, above the sealed floor of 10.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks/23/detail",
+    "PROTOCOL.md#Analysis plan"
+   ],
+   "display_values": [
+    "29",
+    "288",
+    "10"
+   ],
+   "placement": [
+    "site: results"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C8",
+   "text": "The stuck announcements of each flagged peer span 3 of 3 days and 16, 16 and 13 distinct UTC hours.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/stuck_spread_90min"
+   ],
+   "display_values": [
+    "3",
+    "16",
+    "13"
+   ],
+   "placement": [
+    "site: results"
+   ],
+   "rerun": "matched, analysis only"
+  },
+  {
+   "id": "C9",
+   "text": "Per-peer 90-minute rates are 29 of 286 (10.1%), 29 of 286 (10.1%) and 20 of 288 (6.9%) for the three flagged routers, beside the paper's Table 5 values for the same routers of 9.91%, 9.91% and 7% at 1.5 hours (9.06%, 9.06% and 6.88% at 3 hours).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/per_peer_90min/176.119.234.201",
+    "results/extension/summary.json#/per_peer_90min/2001:678:3f4:5::1",
+    "results/extension/summary.json#/per_peer_90min/2a0c:9a40:1031::504",
+    "PROTOCOL.md#Secondary measures"
+   ],
+   "display_values": [
+    "90",
+    "29",
+    "286",
+    "10.1%",
+    "20",
+    "288",
+    "6.9%",
+    "9.91%",
+    "9.06%",
+    "7%",
+    "6.88%"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "matched, analysis only"
+  },
+  {
+   "id": "C10",
+   "text": "The highest unflagged peer, 2a06:1280:ae02::1, had 2 of 288 (0.7%).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/per_peer_90min/2a06:1280:ae02::1"
+   ],
+   "display_values": [
+    "2",
+    "288",
+    "0.7%"
+   ],
+   "placement": [
+    "site: results"
+   ],
+   "rerun": "matched, analysis only"
+  },
+  {
+   "id": "C11",
+   "text": "A validator written separately from the protocol recomputed all 9 summary fields from 178,420 raw rows, matched every one and rejected 9 of 9 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks/0",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "9",
+    "178,420"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C12",
+   "text": "A clean rerun of the analysis from the same raw files gave a byte-identical summary, and 9 of 9 unit tests pass.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/sha256"
+   ],
+   "display_values": [
+    "9"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "matched, analysis only"
+  },
+  {
+   "id": "C13",
+   "text": "Streaming RIS files by URL lost records without an error: 255 of 548 beacon elements in one file were kept, so the fetcher now downloads each file in full and checks it.",
+   "label": "actual local execution",
+   "evidence": [
+    "FEASIBILITY.md",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "255",
+    "548"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C14",
+   "text": "The excluded rate here, 1.0% at 90 minutes on one collector over 3 days, does not match the paper's 6.6% over all RIS collectors in Fig. 2; this is a difference in setup, not a test of that figure.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/paper_noisy_excluded/90",
+    "PROTOCOL.md#Question"
+   ],
+   "display_values": [
+    "1.0%",
+    "90",
+    "3",
+    "6.6%",
+    "2"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "matched, analysis only"
+  },
+  {
+   "id": "C15",
+   "text": "The 4.5% threshold was set using the paper's Table 5 rates, so the rule is informed by the list it recovers; a cohort from another month or collector is the test that would remove this.",
+   "label": "proposed",
+   "evidence": [
+    "PROTOCOL.md#Hypothesis",
+    "results/power-check.json"
+   ],
+   "display_values": [
+    "4.5%",
+    "5"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "not applicable"
+  },
+  {
+   "id": "C16",
+   "text": "Not run: a fresh re-fetch of the 903 RIS files, per-peer 180-minute rates, and Fig. 2 at paper scale over all RIS collectors and 18 days.",
+   "label": "unrun",
+   "evidence": [
+    "results/rerun.json#/unrun",
+    "PROTOCOL.md#Unrun"
+   ],
+   "display_values": [
+    "903",
+    "180",
+    "2",
+    "18"
+   ],
+   "placement": [
+    "site: methods and limits"
+   ],
+   "rerun": "not applicable"
+  }
+ ]
+}

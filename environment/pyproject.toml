@@ -1,0 +1,8 @@
+[project]
+name = "study-019-env"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "pybgpkit-parser==0.25.0",
+  "pytest==8.3.4",
+]

@@ -1,0 +1,48 @@
+{
+  "paper": {
+    "title": "A First Look into Long-lived BGP Zombies",
+    "version": "DOI 10.1145/3730567.3764469 (IMC 2025, CC BY 4.0 PDF)",
+    "url": "https://pdf.daknob.net/academic/zombies-imc-2025.pdf",
+    "pdf_sha256": "54e4d4b0947713c42facbe4355aed9fbdd884ef9e1fb83004e74b4da39f9a9e0"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related Work",
+    "3 Replication of previous study (3.1 Methodology, 3.2 The impact of double-counting and of a noisy peer)",
+    "4 Our BGP beacons methodology",
+    "5 Long-lived BGP zombies",
+    "5.1 Resurrected Zombies!",
+    "5.2 Cases of ASes that were impacted",
+    "6 Discussion and Future Work",
+    "7 Conclusion"
+  ],
+  "pages_total": 9,
+  "pages_read": 6,
+  "pages_skimmed": 3,
+  "figures_total": 6,
+  "figures_inspected": [
+    "Figure 2 (page 5, rendered as image)",
+    "Figure 3 (page 5, rendered as image)",
+    "Table 1 (text extraction)",
+    "Table 5 (text extraction, skimmed page)"
+  ],
+  "code": {
+    "repo": "none released by the authors (detection rule to be reimplemented from Section 3.1 and Section 5)",
+    "commit": "",
+    "license": "",
+    "files_read": []
+  },
+  "excluded": [
+    {"path": "pages 7 to 9 (references, Appendix A to C)", "reason": "skimmed at express depth; no claim is drawn from them except the Table 5 numbers, which are listed as skimmed"},
+    {"path": "Figures 1, 4, 5, 6", "reason": "not part of the reproduced result; not inspected as images"}
+  ],
+  "open_questions": [
+    "Which collectors and how many peers per collector observed the beacons; the paper reports only about 670 peers in total.",
+    "How the paper counts an outbreak when a peer receives a re-announcement within the threshold window (Section 5.1 resurrection after 160 minutes).",
+    "Whether STATE messages (session resets) are also used in Section 5, as they are in Section 3.1.",
+    "Exact identity of the third noisy peer router 176.119.234.201 with respect to AS211380 versus AS211509.",
+    "RIPE RIS data terms of use were not read this session."
+  ]
+}

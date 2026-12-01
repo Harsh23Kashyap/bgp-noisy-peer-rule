@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-019-bench"],
+  "colorSchemes": ["dark", "light"],
+  "steps": [
+    {"name": "choose the highest unflagged router", "actions": [{"click": "[data-peer='2a06:1280:ae02::1']"}], "expect": [{"text": ["#verdict", "not flagged"]}, {"text": ["#evidence", "2 of 288 \\(0.7%\\)"]}]},
+    {"name": "compare with a flagged router", "actions": [{"click": "[data-peer='2a06:1280:ae02::1']"}, {"select": ["#compare", "2a0c:9a40:1031::504"]}], "expect": [{"text": ["#compare-result", "2a0c:9a40:1031::504: 20 of 288 \\(6.9%\\), flagged"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

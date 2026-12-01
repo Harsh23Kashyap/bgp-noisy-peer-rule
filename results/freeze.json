@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T13:17:21+0530",
+ "files": {
+  "PROTOCOL.md": "f2812d56fcd5a0ea3f98d8a49a8495157f0d1601783d1f82bd3277747f319d8f",
+  "environment/pyproject.toml": "83516a7cf8561a4bbe088dfc2a46d15a4a9be24e334c55c98164172b00e1033f",
+  "environment/uv.lock": "2d5af59fafbe474a6084fed71e3261efafaa85aa9eb2000e9e9ff301bbffe2a7",
+  "scripts/analyze.py": "2039cf4d028ec57366bd5081ef4da904b2e784396a05cf3f58a3922d65c4260e",
+  "scripts/fetch_slice.py": "c2d76f7534abc6342abd37ca771b3b0848d8b0f1dacc53572cf1be5fd25521e0",
+  "scripts/power_check.py": "d25f8926bc05ddc683a47ceb67ac11e89caafb977e795ae9858a95f0cd19766d",
+  "scripts/run_extension.py": "4eb796261a74041301496e8d5d10db84af6f492b22262f9f4d8c3e0f72c87d10",
+  "src/zombies.py": "11acba36a54c7075d5161655d45378903748acbced54efc3d0dd9112683e23a3",
+  "tests/test_zombies.py": "e8e10c858cdec03a2e4cf61ac3a554f8f3517d7b75db80eaaa24e35891bfe3d4"
+ }
+}

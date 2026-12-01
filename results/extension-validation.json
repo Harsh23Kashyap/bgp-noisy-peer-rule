@@ -1,0 +1,195 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/summary.json": "e65f4b5693a7cb6e70b940284b0f0a7f56f10fd51737e4e5106f5e0a68542907",
+  "results/extension/rrc25-2024-06-07.jsonl": "169019645313e91b46dca42a5c65869fa1c4c14e8fd95f8dd696c043078df4d0",
+  "results/extension/rrc25-2024-06-08.jsonl": "32d5fb719fef516c67535c3fd4659011c2a75badbf4fd62aa42b218a2cb7d5ef",
+  "results/extension/rrc25-2024-06-09.jsonl": "c8d99ef76418a343336f4f0c013a7d371c9ec14a3b0d069664bdc3d14d9669f9",
+  "results/extension/rrc25-2024-06-10.jsonl": "8064d203b56a098be1e92ddaf8ddaf0a6fbf3b80796e525ff01bb411f92bc99c"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "summary.json equals independent recomputation on every field",
+   "ok": true,
+   "detail": "9 of 9 fields equal"
+  },
+  {
+   "name": "cohort size 3 days x 96 = 288",
+   "ok": true,
+   "detail": "288"
+  },
+  {
+   "name": "all_peers denominators equal 288 at 10 thresholds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all_peers counts never exceed all_peers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "paper_noisy_excluded denominators equal 288 at 10 thresholds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "paper_noisy_excluded counts never exceed all_peers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rule_excluded denominators equal 288 at 10 thresholds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rule_excluded counts never exceed all_peers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per-peer stuck <= received",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "peers equals per_peer_90min length",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rule_flagged sorted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rule_flagged equals rule applied to per_peer_90min",
+   "ok": true,
+   "detail": "['176.119.234.201', '2001:678:3f4:5::1', '2a0c:9a40:1031::504']"
+  },
+  {
+   "name": "sha256 of rrc25-2024-06-07.jsonl matches analyze receipt",
+   "ok": true,
+   "detail": "169019645313e91b"
+  },
+  {
+   "name": "sha256 of rrc25-2024-06-08.jsonl matches analyze receipt",
+   "ok": true,
+   "detail": "32d5fb719fef516c"
+  },
+  {
+   "name": "sha256 of rrc25-2024-06-09.jsonl matches analyze receipt",
+   "ok": true,
+   "detail": "c8d99ef76418a343"
+  },
+  {
+   "name": "sha256 of rrc25-2024-06-10.jsonl matches analyze receipt",
+   "ok": true,
+   "detail": "8064d203b56a098b"
+  },
+  {
+   "name": "all rows inside fetch range 2024-06-07 00:00 to 2024-06-10 03:20 UTC",
+   "ok": true,
+   "detail": "1717718402.0 to 1717988804.0"
+  },
+  {
+   "name": "no development-slice (2024-06-05) rows in cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all rows in beacon supernet 2a0d:3dc1::/32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all row types are A or W",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "903 of 903 update files logged",
+   "ok": true,
+   "detail": "903"
+  },
+  {
+   "name": "primary endpoint Jaccard(rule set, paper list) recomputed",
+   "ok": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "equivalence margin 1 at every threshold",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "discordant floor: >= 10 announcements outbreak with all peers, not with list excluded, 90 min",
+   "ok": true,
+   "detail": "29 of 288"
+  },
+  {
+   "name": "no announcement outbreak with list excluded but not with all peers",
+   "ok": true,
+   "detail": "0"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: reverse rule_flagged list",
+   "rejected": true
+  },
+  {
+   "name": "reorder: swap all_peers counts at 90 and 180 minutes",
+   "rejected": true
+  },
+  {
+   "name": "score change: rule_excluded at 120 minutes plus 1",
+   "rejected": true
+  },
+  {
+   "name": "score change: one stuck announcement removed from 176.119.234.201",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop one flagged peer",
+   "rejected": true
+  },
+  {
+   "name": "membership change: add highest unflagged peer",
+   "rejected": true
+  },
+  {
+   "name": "membership change: invented peer added consistently",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one stuck announcement of 2a0c:9a40:1031::504 set to W",
+   "rejected": true
+  },
+  {
+   "name": "label flip: 400 raw announcements of 2001:678:3f4:5::1 set to W",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 1.0,
+  "rule_flagged": [
+   "176.119.234.201",
+   "2001:678:3f4:5::1",
+   "2a0c:9a40:1031::504"
+  ],
+  "verdict": "supported",
+  "discordant_90": 29,
+  "all_peers_90": [
+   32,
+   288
+  ],
+  "paper_excluded_90": [
+   3,
+   288
+  ]
+ }
+}

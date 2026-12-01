@@ -1,0 +1,100 @@
+{
+ "pairs": [
+  {
+   "name": "text on page, dark",
+   "fg": "#dfe6e0",
+   "bg": "#0f1413",
+   "kind": "text"
+  },
+  {
+   "name": "muted on page, dark",
+   "fg": "#9aa79f",
+   "bg": "#0f1413",
+   "kind": "text"
+  },
+  {
+   "name": "text on raised, dark",
+   "fg": "#dfe6e0",
+   "bg": "#171e1c",
+   "kind": "text"
+  },
+  {
+   "name": "muted on raised, dark",
+   "fg": "#9aa79f",
+   "bg": "#171e1c",
+   "kind": "text"
+  },
+  {
+   "name": "accent on page, dark",
+   "fg": "#6cc417",
+   "bg": "#0f1413",
+   "kind": "text"
+  },
+  {
+   "name": "accent on raised, dark",
+   "fg": "#6cc417",
+   "bg": "#171e1c",
+   "kind": "text"
+  },
+  {
+   "name": "page on accent button, dark",
+   "fg": "#0f1413",
+   "bg": "#6cc417",
+   "kind": "text"
+  },
+  {
+   "name": "hairline on page, dark",
+   "fg": "#5b6a63",
+   "bg": "#0f1413",
+   "kind": "ui"
+  },
+  {
+   "name": "text on page, light",
+   "fg": "#17201b",
+   "bg": "#f3f5ef",
+   "kind": "text"
+  },
+  {
+   "name": "muted on page, light",
+   "fg": "#4f5c55",
+   "bg": "#f3f5ef",
+   "kind": "text"
+  },
+  {
+   "name": "text on raised, light",
+   "fg": "#17201b",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "muted on raised, light",
+   "fg": "#4f5c55",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "accent ink on page, light",
+   "fg": "#2f6a00",
+   "bg": "#f3f5ef",
+   "kind": "text"
+  },
+  {
+   "name": "accent ink on raised, light",
+   "fg": "#2f6a00",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "page on accent button, light",
+   "fg": "#ffffff",
+   "bg": "#2f6a00",
+   "kind": "text"
+  },
+  {
+   "name": "hairline on page, light",
+   "fg": "#7d8a83",
+   "bg": "#f3f5ef",
+   "kind": "ui"
+  }
+ ]
+}

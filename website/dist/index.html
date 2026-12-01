@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <title>Which rrc25 routers does the BGP zombies paper leave out, and can a rule find them?</title>
+  <meta name="description" content="An independent check of the noisy-router exclusion in A First Look into Long-lived BGP Zombies, on RIPE RIS collector rrc25.">
+  <script type="module" crossorigin src="/bgp-noisy-peer-rule/assets/main-CufAClLK.js"></script>
+  <link rel="stylesheet" crossorigin href="/bgp-noisy-peer-rule/assets/main-wFBa6zoF.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="crumb mono">RIPE RIS rrc25 / beacon prefix 2a0d:3dc1::/32 / 2024-06-07 to 2024-06-09</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results file (data.json) could not be loaded, so the router bench and the chart are empty. The text above them does not depend on it.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+
+    <section class="first" aria-labelledby="title">
+      <div class="first-text">
+        <h1 id="title">Can a written rule find the routers the BGP zombies paper leaves out?</h1>
+        <p class="lede">The paper's zombie rate excludes three rrc25 peer routers chosen by inspection. Does a rule written down before the run pick the same three?</p>
+
+        <h2 class="h-setting">Finding on rrc25, 7 to 9 June 2024</h2>
+        <p class="finding">The rule flagged exactly 3 of 55 peers, and they are the paper's three routers (Jaccard index 1.0).</p>
+        <p>288 of 288 beacon announcements were seen, and 55 peers received at least one. Flagged: <span class="mono">176.119.234.201</span>, <span class="mono">2001:678:3f4:5::1</span> and <span class="mono">2a0c:9a40:1031::504</span>.</p>
+
+        <h3 class="h-setting">Control on the same rrc25 days: the paper's own list</h3>
+        <p>Excluding the rule's routers or the paper's list gives the same outbreak count at all 10 thresholds from 90 to 180 minutes: 3 of 288 each, a difference of 0 against a margin of 1.</p>
+        <p><a class="action" href="#bench">Open the router bench</a></p>
+      </div>
+
+      <aside class="ledger" aria-labelledby="ledger-title">
+        <h2 id="ledger-title" class="ledger-title">Saved router: <span class="mono">176.119.234.201</span>, rrc25, 90-minute threshold</h2>
+        <dl class="pair-list ledger-list">
+          <dt>Beacon announcements received</dt><dd class="mono">286</dd>
+          <dt>Still announced 90 minutes after withdrawal</dt><dd class="mono">29</dd>
+          <dt>Stuck rate</dt><dd class="mono">10.1%</dd>
+          <dt>Rule</dt><dd>at least 4.5% and at least 3 stuck</dd>
+          <dt>Days with a stuck route</dt><dd class="mono">3 of 3</dd>
+          <dt>Distinct UTC hours</dt><dd class="mono">16</dd>
+          <dt>Verdict</dt><dd class="stuck-mark">flagged, on the paper's list</dd>
+        </dl>
+      </aside>
+    </section>
+
+    <div class="halves">
+      <section aria-labelledby="paper-title" class="half">
+        <h2 id="paper-title">The paper</h2>
+        <p class="source">"A First Look into Long-lived BGP Zombies", IMC 2025, Alberto Dainotti last of four authors, CC BY 4.0.</p>
+        <h3>What it set out to do</h3>
+        <p>Measure BGP zombies: routes that a router keeps after the origin has withdrawn them. It replicates an earlier study on the RIPE RIS beacons, prefixes announced and withdrawn on a fixed schedule, and then runs its own beacons.</p>
+        <h3>Its method in plain terms</h3>
+        <p>For each beacon announcement, look at every RIS peer some time after the withdrawal. If that peer's last update for the prefix is still an announcement and not a withdrawal, the route is stuck there. An announcement with at least one stuck peer is an outbreak. The threshold runs from 90 to 180 minutes. Three rrc25 routers that keep beacon routes far more often than the others are left out of the rate, picked by looking at the data.</p>
+        <h3>What the paper reports, all RIS collectors over 18 days</h3>
+        <p>Fig. 2 reports 6.6% of beacon announcements as outbreaks at 90 minutes with the three routers excluded.</p>
+        <h3>What we reproduced on rrc25, 7 to 9 June 2024, and how close we came</h3>
+        <p>We reimplemented the detection rule from the paper text (no author code exists) and ran it on one collector. With no exclusion, 32 of 288 announcements (11.1%) are outbreaks at 90 minutes and 26 of 288 (9.0%) at 180 minutes, against 3 of 288 (1.0%) with the three routers excluded. The ordering matches the paper; the level does not. The excluded rate here, 1.0% at 90 minutes on one collector over 3 days, does not match the paper's 6.6% over all RIS collectors in Fig. 2; this is a difference in setup, not a test of that figure.</p>
+      </section>
+
+      <section aria-labelledby="ours-title" class="half">
+        <h2 id="ours-title">Our extension, rrc25, 7 to 9 June 2024</h2>
+        <h3>The sealed rule</h3>
+        <p>A peer is flagged when at least 4.5% of the beacon announcements it received are still announced 90 minutes after withdrawal and it holds at least 3 such announcements. The rule, the code and the analysis plan were sealed before the run.</p>
+        <h3>Result on rrc25, 7 to 9 June 2024</h3>
+        <p>The rule flagged exactly 3 of 55 peers, the paper's three routers. 29 of 288 announcements are outbreaks with all peers and not with the list excluded, above the sealed floor of 10. The stuck announcements of each flagged peer span 3 of 3 days and 16, 16 and 13 distinct UTC hours. That spread fits a fault that persists in each router, since one event would sit in a few hours of one day.</p>
+        <p>The highest unflagged peer, <span class="mono">2a06:1280:ae02::1</span>, had 2 of 288 (0.7%).</p>
+        <h3>The application</h3>
+        <p>In the router bench you pick one of four rrc25 peers, read its evidence against the rule, compare it with another peer and export a verdict file. The bundled checker <span class="mono">website/tools/check_export.py</span> recomputes the verdict from the counts and checks the file against the saved data.</p>
+      </section>
+    </div>
+
+    <div id="app" hidden>
+      <section id="bench" aria-labelledby="bench-title" class="bench">
+        <h2 id="bench-title">Router bench: four rrc25 peers at the 90-minute threshold, 7 to 9 June 2024</h2>
+        <div class="bench-grid">
+          <div class="router-list" role="group" aria-label="Choose a router" id="router-list"></div>
+          <div class="sheet">
+            <h3 id="sheet-title">Evidence</h3>
+            <dl class="pair-list mono-values ledger-list" id="evidence"></dl>
+            <p id="verdict" class="verdict"></p>
+            <div class="compare">
+              <label for="compare">Compare with</label>
+              <select id="compare"></select>
+              <p id="compare-result" aria-live="polite"></p>
+            </div>
+            <div class="walk">
+              <h3>Rule walk-through for this router</h3>
+              <div class="walk-controls">
+                <button id="play" type="button">Play the rule</button>
+                <button id="pause" type="button">Pause</button>
+                <button id="reset" type="button">Start over</button>
+                <span id="playstate" class="muted" aria-live="polite">paused</span>
+              </div>
+              <ol id="steps" class="steps"></ol>
+            </div>
+            <p><button id="export" type="button" class="primary">Export verdict file</button></p>
+            <p class="muted small">The file holds this router's counts, the rule, the verdict, the claim ids and the sha256 of the saved data. Check it with <span class="mono">python3 website/tools/check_export.py &lt;file&gt;</span>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="chart-title" class="chart-section">
+        <h2 id="chart-title">90-minute stuck rate per router, rrc25, 7 to 9 June 2024</h2>
+        <div class="scroll-region" tabindex="0" role="region" aria-label="Stuck rate chart" id="chart"></div>
+        <p class="muted">Per-peer 90-minute rates are 29 of 286 (10.1%), 29 of 286 (10.1%) and 20 of 288 (6.9%) for the three flagged routers, beside the paper's Table 5 values for the same routers of 9.91%, 9.91% and 7% at 1.5 hours (9.06%, 9.06% and 6.88% at 3 hours). The hollow tick on each flagged router's row marks its Table 5 value at 1.5 hours.</p>
+      </section>
+
+      <section aria-labelledby="more-title" class="more">
+        <h2 id="more-title">Methods, evidence and sources</h2>
+        <details>
+          <summary>Methods and limits, rrc25, 7 to 9 June 2024</summary>
+          <ul>
+            <li>A validator written separately from the protocol recomputed all 9 summary fields from 178,420 raw rows, matched every one and rejected 9 of 9 planted corruptions.</li>
+            <li>A clean rerun of the analysis from the same raw files gave a byte-identical summary, and 9 of 9 unit tests pass.</li>
+            <li>Streaming RIS files by URL lost records without an error: 255 of 548 beacon elements in one file were kept, so the fetcher now downloads each file in full and checks it.</li>
+            <li>The 4.5% threshold was set using the paper's Table 5 rates, so the rule is informed by the list it recovers; a cohort from another month or collector is the test that would remove this.</li>
+            <li>One collector over 3 days, not all RIS collectors over 18 days. RIS STATE messages are not used, so a session reset is not read as a withdrawal. No p-value is computed.</li>
+            <li>Not run: a fresh re-fetch of the 903 RIS files, per-peer 180-minute rates, and Fig. 2 at paper scale over all RIS collectors and 18 days.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence: every claim and its label</summary>
+          <ul id="claims" class="claims"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: A First Look into Long-lived BGP Zombies, IMC 2025, doi.org/10.1145/3730567.3764469, CC BY 4.0.</li>
+            <li>Data: RIPE RIS raw MRT update files from data.ris.ripe.net, collector rrc25, RIPE NCC RIS terms.</li>
+            <li>Parser: pybgpkit-parser, MIT license.</li>
+            <li>Design review list: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "A First Look into Long-lived BGP Zombies" (IMC 2025); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/bgp-noisy-peer-rule">Source and supplied research evidence</a></p></body>
+</html>
