@@ -31,7 +31,7 @@
         <p class="finding">The rule flagged exactly 3 of 55 peers, and they are the paper's three routers (Jaccard index 1.0).</p>
         <p>288 of 288 beacon announcements were seen, and 55 peers received at least one. Flagged: <span class="mono">176.119.234.201</span>, <span class="mono">2001:678:3f4:5::1</span> and <span class="mono">2a0c:9a40:1031::504</span>.</p>
 
-        <h3 class="h-setting">Control on the same rrc25 days: the paper's own list</h3>
+        <h3 class="h-setting">Same-day control against the paper's list</h3>
         <p>Excluding the rule's routers or the paper's list gives the same outbreak count at all 10 thresholds from 90 to 180 minutes: 3 of 288 each, a difference of 0 against a margin of 1.</p>
         <p><a class="action" href="#bench">Open the router bench</a></p>
       </div>
@@ -60,12 +60,12 @@
         <p>For each beacon announcement, look at every RIS peer some time after the withdrawal. If that peer's last update for the prefix is still an announcement and not a withdrawal, the route is stuck there. An announcement with at least one stuck peer is an outbreak. The threshold runs from 90 to 180 minutes. Three rrc25 routers that keep beacon routes far more often than the others are left out of the rate, picked by looking at the data.</p>
         <h3>What the paper reports, all RIS collectors over 18 days</h3>
         <p>Fig. 2 reports 6.6% of beacon announcements as outbreaks at 90 minutes with the three routers excluded.</p>
-        <h3>What we reproduced on rrc25, 7 to 9 June 2024, and how close we came</h3>
-        <p>We reimplemented the detection rule from the paper text (no author code exists) and ran it on one collector. With no exclusion, 32 of 288 announcements (11.1%) are outbreaks at 90 minutes and 26 of 288 (9.0%) at 180 minutes, against 3 of 288 (1.0%) with the three routers excluded. The ordering matches the paper; the level does not. The excluded rate here, 1.0% at 90 minutes on one collector over 3 days, does not match the paper's 6.6% over all RIS collectors in Fig. 2; this is a difference in setup, not a test of that figure.</p>
+        <h3>What I checked on rrc25, 7 to 9 June 2024</h3>
+        <p>I reimplemented the detection rule from the paper's description because author code was not available. With no exclusion, 32 of 288 announcements (11.1%) are outbreaks at 90 minutes and 26 of 288 (9.0%) at 180 minutes. Excluding the three routers leaves 3 of 288 (1.0%). The ordering matches the paper, while the rate does not. This check covers one collector over three days. The paper's 6.6% figure covers all RIS collectors over 18 days, so the two rates use different cohorts.</p>
       </section>
 
       <section aria-labelledby="ours-title" class="half">
-        <h2 id="ours-title">Our extension, rrc25, 7 to 9 June 2024</h2>
+        <h2 id="ours-title">My extension, rrc25, 7 to 9 June 2024</h2>
         <h3>The sealed rule</h3>
         <p>A peer is flagged when at least 4.5% of the beacon announcements it received are still announced 90 minutes after withdrawal and it holds at least 3 such announcements. The rule, the code and the analysis plan were sealed before the run.</p>
         <h3>Result on rrc25, 7 to 9 June 2024</h3>
