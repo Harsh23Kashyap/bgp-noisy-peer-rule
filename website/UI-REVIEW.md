@@ -8,26 +8,26 @@
 
 | Pillar | Score | Key finding |
 | --- | ---: | --- |
-| Copywriting | 3/4 | Claims are careful and sourced, though the paper-reproduction section remains dense on a phone. |
+| Copywriting | 3/4 | Claims are careful and sourced. The longer paper comparison is now available on demand. |
 | Visuals | 4/4 | The router ledger, selector and rate plot keep the evidence tied to one visual language. |
 | Color | 4/4 | Dark and light palettes use the accent for the same stuck-route meaning. |
 | Typography | 4/4 | Sans text and monospaced addresses and values have distinct jobs. |
-| Spacing | 3/4 | The phone layout has no horizontal overflow, but becomes a very long document at 250% text size. |
+| Spacing | 4/4 | The phone layout has no horizontal overflow, and the paper comparison is tucked behind a disclosure. |
 | Experience design | 3/4 | Selection, comparison, playback, disclosures and checked export work. Screen-reader testing remains open. |
 
-**Overall: 21/24**
+**Overall: 22/24**
 
 ## Priority follow-up
 
-1. **Shorten the mobile reading path.** The 250% text-size page is 31,118px tall. Keep the finding and result visible first, and consider placing the detailed paper-method comparison behind a native disclosure on narrow screens.
-2. **Complete a spoken-reader pass.** Verify the router selector group, chart description, changing comparison result, reduced-motion state and export confirmation with VoiceOver.
+1. **Complete a spoken-reader pass.** Verify the router selector group, chart description, changing comparison result, reduced-motion state and export action with VoiceOver.
+2. **Check SVG and system high-contrast modes manually.** Automated axe checks do not establish the appearance of every chart mark or OS contrast setting.
 3. **Retest the export after any future data change.** The current exported router verdict passed the bundled checker against the saved package data.
 
 ## Findings by pillar
 
 ### Copywriting, 3/4
 
-`index.html` gives the result, denominator and cohort before the detailed method. The 30 December edit uses first-person wording for Harsh's individual reproduction. Exact rates and limitations remain intact. The paper comparison is still a long paragraph on phones.
+`index.html` gives the result, denominator and cohort before the detailed method. The 30 December edit uses first-person wording for Harsh's individual reproduction, then places the longer paper comparison behind a native disclosure. Exact rates and limitations remain intact.
 
 ### Visuals, 4/4
 
@@ -43,7 +43,7 @@
 
 ### Spacing, 3/4
 
-The 320px and 390px views stay inside the viewport. At 250% root text size on a 390px viewport the document is 31,118px tall. Content stays readable and sequential, though reaching the chart and methods takes a long scroll.
+The 320px and 390px views stay inside the viewport. At 250% root text size on a 390px viewport the document is 19,025px tall. The paper detail is collapsed at first, while the result, bench, chart and methods remain in the page.
 
 ### Experience design, 3/4
 

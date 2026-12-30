@@ -27,11 +27,11 @@ Checklist: Unslop references/signs.md by Damir Sokolovsky (CC BY 4.0, commit 620
 ## Refreshed review, 30 December 2026
 
 - Copy: changed collective phrasing to first person where the page describes Harsh's reproduction and extension. Kept the same counts, cohort, comparison and limitations. The same-cohort control heading now says what was compared without a generic label.
-- Responsive review: fresh captures at 1440, 1024, 768, 390 and 320 CSS pixels showed no sideways page scroll. The 390px page is 6,684px tall at default text size. At 250% root text size it reaches 31,118px while retaining a 390px document width. This is a long read at that enlargement, but paragraphs, evidence and controls stay in one column and remain scrollable.
+- Responsive review: fresh captures at 1440, 1024, 768, 390 and 320 CSS pixels showed no sideways page scroll. The hosted 390px page is 4,507px tall at default text size. At 250% root text size it is 19,025px tall and remains 390px wide. The paper comparison stays available behind a native disclosure.
 - Theme and motion: dark and light captures completed. Under reduced motion, all four rule steps are visible and Play is hidden.
-- Interactions: selected the highest unflagged router, compared it with a flagged router, started and paused the rule walk-through, opened methods and exported a verdict. The exported file passed `website/tools/check_export.py`.
+- Interactions: selected the highest unflagged router, compared it with a flagged router, started and paused the rule walk-through, opened the paper and methods disclosures, and exported a verdict. The exported file passed `website/tools/check_export.py`.
 - Browser capture: no console errors or uncaught exceptions in the exercised states. The 30 December evidence is kept outside the repository under the session evidence folder.
 
 ## Not verified
 
-- VoiceOver and another screen reader were not run. The older 250% screenshot remains hard to inspect as a single image because it is over 31,000px tall. The fresh check confirms the page stays within the viewport width, but it does not establish comfortable navigation with assistive technology.
+- VoiceOver and another screen reader were not run. This does not establish comfortable navigation with assistive technology.

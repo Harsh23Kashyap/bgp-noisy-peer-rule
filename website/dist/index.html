@@ -9,8 +9,8 @@
   <meta name="description" content="An independent check of the noisy-router exclusion in A First Look into Long-lived BGP Zombies, on RIPE RIS collector rrc25.">
 <link rel="stylesheet" href="./mobile-case-access.css">
 <script defer src="./mobile-case-access.js" data-case-href="#bench" data-case-label="Open the router bench"></script>
-  <script type="module" crossorigin src="./assets/main-CufAClLK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-wFBa6zoF.css">
+  <script type="module" crossorigin src="./assets/main-DSFGdAVv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-D30jTUvr.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +52,9 @@
       </aside>
     </section>
 
-    <div class="halves">
+    <details class="study-details">
+      <summary>Paper and study details</summary>
+      <div class="halves">
       <section aria-labelledby="paper-title" class="half">
         <h2 id="paper-title">The paper</h2>
         <p class="source">"A First Look into Long-lived BGP Zombies", IMC 2025, Alberto Dainotti last of four authors, CC BY 4.0.</p>
@@ -76,7 +78,8 @@
         <h3>The application</h3>
         <p>In the router bench you pick one of four rrc25 peers, read its evidence against the rule, compare it with another peer and export a verdict file. The bundled checker <span class="mono">website/tools/check_export.py</span> recomputes the verdict from the counts and checks the file against the saved data.</p>
       </section>
-    </div>
+      </div>
+    </details>
 
     <div id="app" hidden>
       <section id="bench" aria-labelledby="bench-title" class="bench">
@@ -116,7 +119,7 @@
 
       <section aria-labelledby="more-title" class="more">
         <h2 id="more-title">Methods, evidence and sources</h2>
-        <details>
+        <details id="methods-details">
           <summary>Methods and limits, rrc25, 7 to 9 June 2024</summary>
           <ul>
             <li>A validator written separately from the protocol recomputed all 9 summary fields from 178,420 raw rows, matched every one and rejected 9 of 9 planted corruptions.</li>

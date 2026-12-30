@@ -24,11 +24,11 @@ Declared in palette.json and checked by QA. Dark is the default; light follows t
 
 ## Spacing
 
-4px base. Steps 4, 8, 12, 16, 24, 32, 48, 72. Sections separated by 48; items inside a group by 8 or 12. Max text measure 68ch.
+4px base. Steps 4, 8, 12, 16, 24, 32, 48, 72. Sections separated by 48; items inside a group by 8 or 12. Max text measure 68ch. The paper and extension detail sits behind a native disclosure so the result and router bench come first, with the full explanation available on demand.
 
 ## Layout archetype
 
-Router console. First screen: a two-column split, left the question, the finding with its denominator and the control result; right one saved router's ledger (176.119.234.201) and the action "Open the router bench". Below: the paper half beside our half. Then the router bench: router list on the left, evidence sheet, compare picker, a four-step rule walk-through and export. Then one measured chart. Then closed disclosures for methods and limits, evidence, sources and licenses. Columns stack below 60rem and at 200% text.
+Router console. The first screen puts the question, finding, denominator, control result, saved-router ledger and bench action in view. The paper and extension detail is available through a native disclosure. The bench has a router list, evidence sheet, compare picker, a four-step rule walk-through and export. One measured chart follows, then closed disclosures for methods and limits, evidence, sources and licenses. Columns stack below 60rem and at 200% text.
 
 ## Signature visualisation
 
